@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Registro de Usuario{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h4 class="my-0 fw-normal">Registro de Nuevo Usuario</h4>
+            </div>
+            <div class="card-body">
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <hr>
+                    <button type="submit" class="btn btn-success w-100">Registrarse</button>
+                </form>
+
+                <div class="text-center mt-3">
+                    <a href="{% url 'login' %}">¿Ya tienes cuenta? Inicia sesión</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

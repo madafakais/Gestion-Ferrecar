@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Inventario - Ferrecar
+{% endblock %}
+
+{% block content %}
+  <div class="p-5 mb-4 bg-white rounded-3">
+    <div class="container-fluid py-5">
+      <h1 class="display-5 fw-bold">Bienvenido a Ferrecar</h1>
+      <p class="col-md-8 fs-4">
+        Este es el panel de gestión de inventario.
+      </p>
+  {% if perms.GestionBodega.add_material %}
+  <a class="btn btn-primary btn-lg" href="{% url 'agregar_material' %}">
+    Agregar Nuevo Material
+  </a>
+  {% endif %}
+      
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-header">
+      <h4 class="my-0 fw-normal">Inventario General</h4>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        
+        ...
+        <table class="table table-striped table-hover">
+          <thead>
+            <tr>
+              <th scope="col">SKU</th>
+              <th scope="col">Nombre</th>
+              <th scope="col">Stock</th>
+              <th scope="col">Sucursal</th>
+              <th scope="col">Acciones</th> </tr>
+          </thead>
+          <tbody>
+            
+            {% for m in materiales %}
+            <tr>
+              <td>{{ m.codigo_sku }}</td>
+              <td>{{ m.nombre }}</td>
+              <td><strong>{{ m.stock }}</strong></td>
+              <td>{{ m.get_sucursal_display }}</td>
+              
+              <td>
+                {% if perms.GestionBodega.change_material %}
+                <a href="{% url 'modificar_material' m.id %}" class="btn btn-warning btn-sm">Editar</a>
+                {% endif %}
+                {% if perms.GestionBodega.delete_material %}
+                <a href="{% url 'eliminar_material' m.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+                {% endif %} 
+                              
+              </td>
+
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="5" class="text-center">No hay materiales registrados.</td>
+            </tr>
+            {% endfor %}
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}
