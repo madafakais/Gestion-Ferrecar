@@ -29,23 +29,37 @@ class MaterialForm(forms.ModelForm):
             'familia': forms.Select(attrs={'class': 'form-select'}),
             'proveedor_habitual': forms.Select(attrs={'class': 'form-select'}),
         }
-
 class TraspasoForm(forms.ModelForm):
-    """
-    Formulario para crear el "encabezado" de un Traspaso.
-    """
     class Meta:
         model = Traspaso
-        
+        # 'responsable' y 'fecha' se manejan automáticamente
         fields = [
-            'sucursal_origen',
+            'material', 
+            'cantidad', 
+            'sucursal_origen', 
             'sucursal_destino'
         ]
-        
         widgets = {
+            'material': forms.Select(attrs={'class': 'form-select'}),
+            'cantidad': forms.NumberInput(attrs={'class': 'form-control'}),
             'sucursal_origen': forms.Select(attrs={'class': 'form-select'}),
             'sucursal_destino': forms.Select(attrs={'class': 'form-select'}),
         }
+    
+    # Aquí puedes añadir validaciones (ej: que la cantidad no sea mayor al stock)
+    def clean_cantidad(self):
+        cantidad = self.cleaned_data.get('cantidad')
+        material = self.cleaned_data.get('material')
+        sucursal_origen = self.cleaned_data.get('sucursal_origen')
+        
+        if material and sucursal_origen:
+            # Lógica para verificar el stock en la sucursal de origen
+            # (Necesitarás ajustar esto según tu modelo Material)
+            if cantidad > material.stock:
+                 raise forms.ValidationError(
+                     f"No hay stock suficiente. Stock actual en {sucursal_origen}: {material.stock}"
+                 )
+        return cantidad
 
 class DetalleTraspasoForm(forms.ModelForm):
     """
