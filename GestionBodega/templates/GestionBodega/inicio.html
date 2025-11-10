@@ -27,24 +27,40 @@ Inventario - Ferrecar
     <div class="card-body">
       <div class="table-responsive">
         
-        ...
-        <table class="table table-striped table-hover">
+        <table class="table table-striped table-hover align-middle">
           <thead>
             <tr>
               <th scope="col">SKU</th>
               <th scope="col">Nombre</th>
+              <th scope="col">Familia</th>
               <th scope="col">Stock</th>
+              <th scope="col">Stock Mínimo</th>
               <th scope="col">Sucursal</th>
-              <th scope="col">Acciones</th> </tr>
+              <th scope="col">Acciones</th> 
+            </tr>
           </thead>
           <tbody>
             
             {% for m in materiales %}
+            
+            {% if m.stock <= m.stock_minimo %}
+            <tr class="table-danger">
+            {% else %}
             <tr>
+            {% endif %}
+
               <td>{{ m.codigo_sku }}</td>
-              <td>{{ m.nombre }}</td>
-              <td><strong>{{ m.stock }}</strong></td>
-              <td>{{ m.get_sucursal_display }}</td>
+              <td><strong>{{ m.nombre }}</strong></td>
+              <td>{{ m.familia.nombre|default:"Sin Familia" }}</td>
+              
+              <td>
+                <h4><span class="badge {% if m.stock <= m.stock_minimo %}bg-danger{% else %}bg-success{% endif %}">
+                  {{ m.stock }}
+                </span></h4>
+              </td>
+
+              <td>{{ m.stock_minimo }}</td>
+              <td>{{ m.sucursal.nombre }}</td>
               
               <td>
                 {% if perms.GestionBodega.change_material %}
@@ -53,13 +69,12 @@ Inventario - Ferrecar
                 {% if perms.GestionBodega.delete_material %}
                 <a href="{% url 'eliminar_material' m.id %}" class="btn btn-danger btn-sm">Eliminar</a>
                 {% endif %} 
-                              
               </td>
 
             </tr>
             {% empty %}
             <tr>
-              <td colspan="5" class="text-center">No hay materiales registrados.</td>
+              <td colspan="7" class="text-center">No hay materiales registrados.</td>
             </tr>
             {% endfor %}
 

@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Detalle Traspaso #{{ traspaso.id }} - Ferrecar
+{% endblock %}
+
+{% block content %}
+<div class="row">
+  
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-header">
+        <h4 class="my-0 fw-normal">Añadir Materiales al Traspaso #{{ traspaso.id }}</h4>
+      </div>
+      <div class="card-body">
+        
+        <div class="alert alert-info" role="alert">
+          De: <strong>{{ traspaso.sucursal_origen.nombre }}</strong> <br>
+          Para: <strong>{{ traspaso.sucursal_destino.nombre }}</strong>
+        </div>
+
+        <form method="POST">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <hr>
+          <button type="submit" class="btn btn-primary">Añadir Material</button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-header">
+        <h4 class="my-0 fw-normal">Materiales en este Traspaso</h4>
+      </div>
+      <div class="card-body">
+        
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Material (SKU)</th>
+              <th scope="col">Cantidad</th>
+              <th scope="col">Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for d in detalles %}
+            <tr>
+              <td>
+                <strong>{{ d.material.nombre }}</strong>
+                <small class="text-muted d-block">{{ d.material.codigo_sku }}</small>
+              </td>
+              <td>{{ d.cantidad }}</td>
+              <td>
+                <a href="#" class="btn btn-danger btn-sm disabled">Quitar</a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="3" class="text-center">Aún no hay materiales en este traspaso.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <hr>
+        <a href="{% url 'inicio' %}" class="btn btn-success">Finalizar Traspaso</a>
+        <a href="{% url 'inicio' %}" class="btn btn-outline-danger">Cancelar Traspaso</a>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

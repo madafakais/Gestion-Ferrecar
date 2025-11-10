@@ -20,12 +20,13 @@
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           {% if user.is_authenticated %}
             <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="{% url 'inicio' %}">Inventario</a>
+              <a class="nav-link" href="{% url 'inicio' %}">Inventario</a>
             </li>
+            
             <li class="nav-item">
-              <a class="nav-link" href="#">Sucursales (Próximamente)</a>
+              <a class="nav-link" href="{% url 'lista_traspasos' %}">Traspasos</a>
             </li>
-          {% endif %}
+            {% endif %}
         </ul>
 
         <ul class="navbar-nav ms-auto mb-2 mb-lg-0">

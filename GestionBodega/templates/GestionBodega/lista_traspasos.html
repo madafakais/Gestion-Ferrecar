@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Historial de Traspasos - Ferrecar
+{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="my-0 fw-normal">Historial de Traspasos</h4>
+    <a class="btn btn-primary" href="{% url 'crear_traspaso' %}">
+      Crear Nuevo Traspaso
+    </a>
+  </div>
+  <div class="card-body">
+    <div class="table-responsive">
+      
+      <table class="table table-striped table-hover align-middle">
+        <thead>
+          <tr>
+            <th scope="col">ID Traspaso</th>
+            <th scope="col">Fecha</th>
+            <th scope="col">Origen</th>
+            <th scope="col">Destino</th>
+            <th scope="col">Solicitado por</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Acciones</th> 
+          </tr>
+        </thead>
+        <tbody>
+          
+          {% for t in traspasos %}
+          <tr>
+            <td><strong>#{{ t.id }}</strong></td>
+            <td>{{ t.fecha_creacion|date:"d/m/Y H:i" }}</td>
+            <td>{{ t.sucursal_origen.nombre }}</td>
+            <td>{{ t.sucursal_destino.nombre }}</td>
+            <td>{{ t.solicitado_por.username }}</td>
+            <td>
+              {% if t.estado == 'PENDIENTE' %}
+                <span class="badge bg-warning text-dark">{{ t.get_estado_display }}</span>
+              {% elif t.estado == 'EN_TRANSITO' %}
+                <span class="badge bg-info text-dark">{{ t.get_estado_display }}</span>
+              {% elif t.estado == 'RECIBIDO' %}
+                <span class="badge bg-success">{{ t.get_estado_display }}</span>
+              {% else %}
+                <span class="badge bg-secondary">{{ t.get_estado_display }}</span>
+              {% endif %}
+            </td>
+            
+            <td>
+              <a href="#" class="btn btn-primary btn-sm disabled">Ver Detalles</a>
+              
+              {% if t.estado == 'PENDIENTE' %}
+              <a href="{% url 'detalle_traspaso' t.id %}" class="btn btn-warning btn-sm">Añadir Materiales</a>
+              {% endif %}
+
+              {% if t.estado == 'EN_TRANSITO' %}
+              <a href="#" class="btn btn-success btn-sm disabled">Recibir</a>
+              {% endif %} 
+            </td>
+
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="7" class="text-center">No hay traspasos registrados.</td>
+          </tr>
+          {% endfor %}
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
